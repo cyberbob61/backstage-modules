@@ -1,6 +1,6 @@
 import { ReactElement } from 'react';
 import {
-  RiDatabase2Line, RiFlashlightLine, RiGlobalLine, RiInboxArchiveLine, RiKey2Line, RiLockPasswordLine, RiStackLine, RiTable2,
+  RiBox3Line, RiCodeBoxLine, RiDatabase2Line, RiFlashlightLine, RiGlobalLine, RiInboxArchiveLine, RiKey2Line, RiLockPasswordLine, RiStackLine, RiTable2,
 } from '@remixicon/react';
 import cronjob from './kubernetes/cronjob.svg';
 import deployment from './kubernetes/deploy.svg';
@@ -19,6 +19,8 @@ export const icons: Record<string, ReactElement> = {
   'aws-sqs': <RiStackLine size="1em" />,
   'aws-cache': <RiFlashlightLine size="1em" />,
   'aws-secret': <RiLockPasswordLine size="1em" />,
+  'aws-lambda': <RiCodeBoxLine size="1em" />,
+  'aws-ecs': <RiBox3Line size="1em" />,
   'aws-access': <RiKey2Line size="1em" />,
   'aws-website': <RiGlobalLine size="1em" />,
   'kubernetes-namespace': image(namespace),

@@ -41,6 +41,8 @@ metadata:
 | `aws-secret` | `kubernetes-autoscaler` |
 | `aws-access` | |
 | `aws-website` | |
+| `aws-lambda` | |
+| `aws-ecs` | |
 
 The icons are part of the app, so other plugins can show them with `useApi(iconsApiRef).icon('aws-s3')`.
 
