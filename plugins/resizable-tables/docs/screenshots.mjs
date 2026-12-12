@@ -89,7 +89,7 @@ try {
     await sleep(300);
     const { data } = await send('Page.captureScreenshot', { format: 'png' });
     writeFileSync(fileURLToPath(new URL(`./${name}.png`, import.meta.url)), Buffer.from(data, 'base64'));
-    console.log(`${name}.png`);
+    process.stdout.write(`${name}.png\n`);
   }
   ws.close();
 } finally {

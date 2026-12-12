@@ -5,7 +5,7 @@ Every module is a folder in `plugins/` that people copy into their own Backstage
 ## Rules for every module
 
 - No imports from an app or another repository. Only packages listed in its `package.json`.
-- Own class prefix (`dg-` for dependency-graph, `rt-` for resizable-tables). Colors go through public `--<prefix>-*` variables with built-in light and dark values.
+- Own class prefix (`dg-` for dependency-graph, `rt-` for resizable-tables, `mm-` for module-manager). Colors go through public `--<prefix>-*` variables with built-in light and dark values.
 - New frontend system only. `src/index.ts` has a default export, and `backstage.role` in `package.json` lets the app find it.
 - README with an install section and screenshots in `docs/`.
 - Check it in an untouched app from `npx @backstage/create-app`, not only in a themed one. Run `test`, `lint` and `build` of the package there.
@@ -35,3 +35,15 @@ Update screenshots with a running app that has the demo data from backstage-skin
 - Test both a plain table and a Material one (`/api-docs` in an untouched app).
 
 Update screenshots with a running app that has the demo data from backstage-skins: `node plugins/resizable-tables/docs/screenshots.mjs http://localhost:7008`.
+
+## module-manager
+
+`index.ts` calls `startUp` from `state.ts` while packages load, before Backstage reads its config. It adds the disabled packages to `app.packages.exclude` in `window.__APP_CONFIG__`. `packages.ts` reads the list of found packages, `needs.ts` finds dependencies through API factories, `ModulesPage.tsx` is the tab.
+
+- The package must keep `sideEffects: true`, otherwise `startUp` may be dropped from the build.
+- A new set is on trial until `ModulesPage` mounts after the reload. App root elements and wrappers also render during the sign-in phase, so they prove nothing.
+- `watchStart` is called while rendering, not in an effect: effects never run when the app crashes.
+- An extension with the id `api:app/...` replaces an API of the app itself. Nobody needs it, the original is back when the package is off.
+- To test, switch off every package one by one and open several pages, in an untouched app too.
+
+Update screenshots with a running app: `node plugins/module-manager/docs/screenshots.mjs http://localhost:7008`.

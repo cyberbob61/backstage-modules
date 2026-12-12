@@ -6,10 +6,13 @@ Frontend modules for [Backstage](https://backstage.io). Each one lives in its ow
 |---|---|
 | [dependency-graph](plugins/dependency-graph) | Dependency graph with draggable nodes, springy links and an impact view |
 | [resizable-tables](plugins/resizable-tables) | Resizable columns and adjustable size for every table |
+| [module-manager](plugins/module-manager) | A Settings tab that lists installed modules and switches them on and off |
 
 [![Dependency graph](plugins/dependency-graph/docs/graph.png)](plugins/dependency-graph)
 
 [![Resizable tables](plugins/resizable-tables/docs/columns.png)](plugins/resizable-tables)
+
+[![Module manager](plugins/module-manager/docs/modules.png)](plugins/module-manager)
 
 See also [backstage-skins](https://github.com/cyberbob61/backstage-skins), a redesigned Backstage UI that uses these modules.
 

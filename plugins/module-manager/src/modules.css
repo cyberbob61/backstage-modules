@@ -1,0 +1,104 @@
+/* Set --mm-* on body to change colors. The --_* variables are internal. */
+.mm {
+  --_surface: var(--mm-surface, #ffffff);
+  --_muted: var(--mm-muted, #f0f2f5);
+  --_border: var(--mm-border, #e4e7ec);
+  --_control: var(--mm-control, #7b8494);
+  --_text: var(--mm-text, #14171f);
+  --_text-2: var(--mm-text-2, #525c6f);
+  --_accent: var(--mm-accent, #1f5eff);
+  --_on-accent: var(--mm-on-accent, #ffffff);
+  --_warn: var(--mm-warn, #9a5b00);
+  --_warn-soft: var(--mm-warn-soft, #fdf1da);
+  max-width: 860px;
+  color: var(--_text);
+  font-size: 14px;
+  line-height: 1.45;
+}
+body[data-theme-mode='dark'] .mm {
+  --_surface: var(--mm-surface, #15181e);
+  --_muted: var(--mm-muted, #20242c);
+  --_border: var(--mm-border, #30363f);
+  --_control: var(--mm-control, #7d8798);
+  --_text: var(--mm-text, #edeff3);
+  --_text-2: var(--mm-text-2, #a9b1c0);
+  --_accent: var(--mm-accent, #7ba4ff);
+  --_on-accent: var(--mm-on-accent, #0d1117);
+  --_warn: var(--mm-warn, #f0b65a);
+  --_warn-soft: var(--mm-warn-soft, #33270f);
+}
+.mm p, .mm h3 { margin: 0; }
+.mm-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.mm-head p { flex: 1 1 300px; color: var(--_text-2); }
+.mm input[type='search'] {
+  flex: 0 1 220px;
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--_border);
+  border-radius: 8px;
+  background: var(--_surface);
+  color: inherit;
+  font: inherit;
+}
+.mm input[type='search']::placeholder { color: var(--_text-2); opacity: 1; }
+.mm h3 { margin: 24px 0 10px; font-size: 15px; font-weight: 600; }
+.mm h3 small { margin-left: 4px; color: var(--_text-2); font-size: 13px; font-weight: 400; }
+.mm-list { margin: 0; padding: 0; border: 1px solid var(--_border); border-radius: 10px; background: var(--_surface); list-style: none; }
+.mm-row { display: flex; align-items: center; gap: 20px; padding: 14px 18px; }
+.mm-row + .mm-row { border-top: 1px solid var(--_border); }
+.mm-text { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+.mm-title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.mm-title b { font-weight: 600; }
+.mm-off .mm-title b { color: var(--_text-2); }
+.mm-tag { padding: 1px 8px; border-radius: 6px; background: var(--_muted); color: var(--_text-2); font-size: 12px; }
+.mm-changed { background: var(--_warn-soft); color: var(--_warn); }
+.mm-about { color: var(--_text-2); }
+.mm code { overflow-wrap: anywhere; padding: 0; background: none; color: var(--_text-2); font-size: 12px; }
+.mm-note { color: var(--_warn); font-size: 13px; }
+.mm-switch {
+  position: relative;
+  flex: none;
+  width: 38px;
+  height: 22px;
+  margin: 0;
+  border-radius: 11px;
+  background: var(--_control);
+  appearance: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.mm-switch::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--_surface);
+  transition: transform 0.15s;
+}
+.mm-switch:checked { background: var(--_accent); }
+.mm-switch:checked::before { transform: translateX(16px); }
+.mm-switch:disabled { opacity: 0.45; cursor: not-allowed; }
+.mm :is(input, button):focus-visible { outline: 2px solid var(--_accent); outline-offset: 2px; }
+.mm button {
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--_border);
+  border-radius: 8px;
+  background: var(--_surface);
+  color: var(--_text);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.mm button:hover { background: var(--_muted); }
+.mm button.mm-primary, .mm button.mm-primary:hover { border-color: var(--_accent); background: var(--_accent); color: var(--_on-accent); }
+.mm-bar, .mm-alert { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border-radius: 10px; }
+.mm-bar > span, .mm-alert > span { flex: 1 1 200px; }
+.mm-bar { position: sticky; bottom: 16px; margin-top: 16px; padding: 10px 12px 10px 18px; border: 1px solid var(--_border); background: var(--_surface); box-shadow: 0 4px 16px rgb(0 0 0 / 0.16); }
+.mm-alert { margin-bottom: 16px; padding: 10px 12px 10px 18px; background: var(--_warn-soft); color: var(--_warn); }
+.mm-empty { padding: 24px 0; color: var(--_text-2); }
+@media (prefers-reduced-motion: reduce) { .mm-switch, .mm-switch::before { transition: none; } }
