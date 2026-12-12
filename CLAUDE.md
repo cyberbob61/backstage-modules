@@ -5,7 +5,7 @@ Every module is a folder in `plugins/` that people copy into their own Backstage
 ## Rules for every module
 
 - No imports from an app or another repository. Only packages listed in its `package.json`.
-- Own class prefix (`dg-` for dependency-graph, `rt-` for resizable-tables, `mm-` for module-manager). Colors go through public `--<prefix>-*` variables with built-in light and dark values.
+- Own class prefix (`dg-` for dependency-graph, `rt-` for resizable-tables, `mm-` for module-manager, `cp-` for create-page). Colors go through public `--<prefix>-*` variables with built-in light and dark values.
 - New frontend system only. `src/index.ts` has a default export, and `backstage.role` in `package.json` lets the app find it.
 - README with an install section and screenshots in `docs/`.
 - Check it in an untouched app from `npx @backstage/create-app`, not only in a themed one. Run `test`, `lint` and `build` of the package there.
@@ -47,3 +47,16 @@ Update screenshots with a running app that has the demo data from backstage-skin
 - To test, switch off every package one by one and open several pages, in an untouched app too.
 
 Update screenshots with a running app: `node plugins/module-manager/docs/screenshots.mjs http://localhost:7008`.
+
+## create-page
+
+`module.tsx` overrides the sub-pages of the stock scaffolder plugin. `Frame.tsx` draws the title and tabs, `TemplatesPage.tsx`, `TasksPage.tsx` and `Reference.tsx` (Actions and Extensions) are the first screens. `schema.ts` turns JSON schemas into parameter lists.
+
+- The form, the log of a run and the editor stay stock. They render inside the frame and are only restyled in the last part of `create.css`.
+- Select stock elements by `Mui*` or `bui-*` classes and by structure. Names like `makeStyles-root-12` and `BackstageContent-root-19` exist only in dev, a production build renames them. Check the styles in a production build too.
+- Keep honoring `groups`, `templateFilter`, `enableBackstageUi` and the template filter input of the stock page.
+- Tabs that replace the whole stock page (Actions, Extensions) pass no children to `Frame`.
+- Links use route refs through `useBase`, an app can move the page from `/create`.
+- `docs/example-templates.yaml` has templates that run without GitHub.
+
+Update screenshots with a running app that has these templates and a few runs: `node plugins/create-page/docs/screenshots.mjs http://localhost:7008`.

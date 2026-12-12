@@ -1,0 +1,47 @@
+# Two templates that run without GitHub or other services. Register this file to try the Create page.
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: demo-website
+  title: Static website
+  description: Creates a small site with a build and a preview page
+  tags: [web, frontend]
+spec:
+  owner: group:web
+  type: website
+  parameters:
+    - title: About the site
+      required: [name]
+      properties:
+        name: { title: Name, type: string, description: Short name of the site }
+        size: { title: Size, type: string, enum: [small, large], default: small }
+        public: { title: Open to everyone, type: boolean, default: false }
+  steps:
+    - { id: check, name: Check the answers, action: 'debug:log', input: { message: 'Hello ${{ parameters.name }}' } }
+    - { id: prepare, name: Prepare the files, action: 'debug:wait', input: { seconds: 3 } }
+    - id: reserve
+      name: Reserve space
+      if: ${{ parameters.size === 'large' }}
+      action: debug:log
+      input: { message: Reserved }
+  output:
+    text:
+      - { title: Next steps, content: 'Open the **preview** and check the site' }
+---
+# This one always fails, to show a failed run.
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: demo-database
+  title: PostgreSQL database
+  description: Requests a database for a service
+  tags: [data]
+spec:
+  owner: group:data
+  type: resource
+  parameters:
+    - title: Database
+      properties:
+        name: { title: Name, type: string }
+  steps:
+    - { id: order, name: Order the database, action: 'fs:delete', input: { files: 5 } }
