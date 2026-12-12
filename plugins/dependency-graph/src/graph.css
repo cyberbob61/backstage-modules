@@ -1,0 +1,133 @@
+/* Set --dg-* on body to change colors. The --_* variables are internal. */
+.dg {
+  --_surface: var(--dg-surface, #ffffff);
+  --_muted: var(--dg-muted, #f0f2f5);
+  --_hover: var(--dg-hover, #f4f5f8);
+  --_border: var(--dg-border, #e4e7ec);
+  --_text: var(--dg-text, #14171f);
+  --_text-2: var(--dg-text-2, #525c6f);
+  --_text-3: var(--dg-text-3, #667085);
+  --_accent: var(--dg-accent, #1f5eff);
+  --_blue: var(--dg-blue, #1f5eff); --_blue-soft: var(--dg-blue-soft, #eaf0ff);
+  --_teal: var(--dg-teal, #0b7a86); --_teal-soft: var(--dg-teal-soft, #e0f4f6);
+  --_violet: var(--dg-violet, #7446d8); --_violet-soft: var(--dg-violet-soft, #f1ebfd);
+  --_amber: var(--dg-amber, #9a5b00); --_amber-soft: var(--dg-amber-soft, #fdf1da);
+  --_green: var(--dg-green, #12805c); --_green-soft: var(--dg-green-soft, #e3f6ee);
+  --_red: var(--dg-red, #c22f2f); --_red-soft: var(--dg-red-soft, #fdeaea);
+  color: var(--_text);
+  font-size: 14px;
+}
+body[data-theme-mode='dark'] .dg {
+  --_surface: var(--dg-surface, #15181e);
+  --_muted: var(--dg-muted, #20242c);
+  --_hover: var(--dg-hover, #1b1f26);
+  --_border: var(--dg-border, #262b34);
+  --_text: var(--dg-text, #edeff3);
+  --_text-2: var(--dg-text-2, #a9b1c0);
+  --_text-3: var(--dg-text-3, #8b94a5);
+  --_accent: var(--dg-accent, #7ba4ff);
+  --_blue: var(--dg-blue, #7ba4ff); --_blue-soft: var(--dg-blue-soft, #1a2540);
+  --_teal: var(--dg-teal, #5cc9d4); --_teal-soft: var(--dg-teal-soft, #10282b);
+  --_violet: var(--dg-violet, #b79bff); --_violet-soft: var(--dg-violet-soft, #251d3b);
+  --_amber: var(--dg-amber, #f0b454); --_amber-soft: var(--dg-amber-soft, #2d2311);
+  --_green: var(--dg-green, #4fd1a1); --_green-soft: var(--dg-green-soft, #12291f);
+  --_red: var(--dg-red, #ff8585); --_red-soft: var(--dg-red-soft, #331a1b);
+}
+.dg :is(button, select, input) { font: inherit; color: inherit; }
+.dg a { color: inherit; text-decoration: none; }
+.dg a:hover { color: var(--_accent); }
+.dg :is(a, button, select, input):focus-visible { outline: 2px solid var(--_accent); outline-offset: 1px; }
+
+/* Canvas */
+.dg-canvas { position: relative; width: 100%; height: 100%; min-height: 0; }
+.dg-canvas > svg { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; user-select: none; background: radial-gradient(var(--_border) 1px, transparent 1px) 0 0 / 22px 22px; }
+.dg-canvas > svg.is-embedded { touch-action: pan-y; }
+.dg-canvas > svg.is-dragging, .dg-canvas > svg.is-dragging * { cursor: grabbing; }
+.dg-canvas text { font-family: inherit; }
+
+.dg-system { cursor: move; }
+.dg-system path { fill: var(--_muted); stroke: var(--_muted); stroke-width: 28; stroke-linejoin: round; }
+.dg-system:hover path { fill: var(--_border); stroke: var(--_border); }
+.dg-system text { fill: var(--_text-2); font-size: 13px; font-weight: 600; }
+
+.dg-edge { fill: none; stroke: var(--_text-3); stroke-width: 1.4; opacity: 0.65; marker-end: url(#dg-arrow-base); pointer-events: none; }
+.dg-edge.is-needs { stroke: var(--_accent); stroke-width: 2; opacity: 1; marker-end: url(#dg-arrow-needs); }
+.dg-edge.is-used { stroke: var(--_amber); stroke-width: 2; opacity: 1; marker-end: url(#dg-arrow-used); }
+.dg-edge.is-dim { opacity: 0.15; }
+.dg-arrow-base { fill: var(--_text-3); }
+.dg-arrow-needs { fill: var(--_accent); }
+.dg-arrow-used { fill: var(--_amber); }
+
+.dg-node { cursor: pointer; outline: none; }
+.dg-node.is-dim { opacity: 0.25; }
+.dg-back { fill: var(--_surface); }
+.dg-tile { stroke: currentColor; stroke-opacity: 0.35; }
+.dg-node:hover .dg-tile { stroke-opacity: 1; }
+.dg-node:is(.is-selected, :focus-visible) .dg-tile { stroke: var(--_accent); stroke-opacity: 1; stroke-width: 2.5; }
+.dg-pin { fill: var(--_text-2); stroke: var(--_surface); stroke-width: 2; }
+.dg-label { fill: var(--_text); font-size: 12px; font-weight: 570; paint-order: stroke; stroke: var(--_muted); stroke-width: 4; stroke-linejoin: round; }
+
+.dg-tools { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 2px; padding: 3px; background: var(--_surface); border: 1px solid var(--_border); border-radius: 9px; }
+.dg button.dg-btn { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 7px; background: none; color: var(--_text-3); cursor: pointer; }
+.dg button.dg-btn:hover { background: var(--_muted); color: var(--_text); }
+
+/* Page */
+.dg-page { display: flex; flex-direction: column; height: 100vh; box-sizing: border-box; padding: 28px 32px 24px; }
+.dg-title { margin-bottom: 16px; }
+.dg-title h1 { margin: 0; font-size: 24px; line-height: 1.25; font-weight: 650; letter-spacing: -0.02em; }
+.dg-title p { margin: 4px 0 0; color: var(--_text-2); }
+.dg-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+.dg-input { display: flex; align-items: center; gap: 8px; width: 250px; height: 34px; box-sizing: border-box; padding: 0 10px; background: var(--_surface); border: 1px solid var(--_border); border-radius: 8px; color: var(--_text-3); }
+.dg-input:focus-within { border-color: var(--_accent); }
+.dg .dg-input input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--_text); font-size: 13.5px; }
+.dg-input input::placeholder { color: var(--_text-3); }
+.dg .dg-select { height: 34px; padding: 0 10px; background: var(--_surface); border: 1px solid var(--_border); border-radius: 8px; color: var(--_text-2); font-size: 13.5px; cursor: pointer; }
+.dg .dg-select.is-set { background: var(--_blue-soft); border-color: transparent; color: var(--_blue); }
+.dg-select option { background: var(--_surface); color: var(--_text); }
+
+.dg-frame { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 300px; grid-template-rows: minmax(0, 1fr); overflow: hidden; background: var(--_surface); border: 1px solid var(--_border); border-radius: 10px; }
+.dg-empty { margin: 0; padding: 32px 18px; text-align: center; color: var(--_text-2); }
+.dg-num { font-variant-numeric: tabular-nums; }
+
+/* Side panel */
+.dg-side { overflow-y: auto; padding-bottom: 12px; border-left: 1px solid var(--_border); }
+.dg-side > header { display: flex; align-items: center; gap: 12px; padding: 16px 12px 0 18px; }
+.dg-side > header a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 620; }
+.dg-side > p { margin: 10px 18px 0; color: var(--_text-2); font-size: 13px; line-height: 1.45; }
+.dg-side h3 { display: flex; align-items: center; gap: 8px; margin: 20px 18px 8px; font-size: 13px; font-weight: 600; }
+.dg-side h3 .dg-num { color: var(--_text-3); font-weight: 500; }
+.dg-side ul { margin: 0 18px; padding-left: 16px; color: var(--_text-2); font-size: 13px; line-height: 1.5; }
+.dg-side li + li { margin-top: 5px; }
+.dg .dg-row { display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; border: 0; padding: 7px 18px; background: none; text-align: left; cursor: pointer; }
+.dg .dg-row:hover { background: var(--_hover); }
+.dg-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.dg-row-main b { font-weight: 570; }
+.dg-row-main small { color: var(--_text-2); font-size: 12.5px; }
+.dg-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; border-radius: 8px; }
+.dg-pill { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; background: var(--_muted); color: var(--_text-2); font-size: 12px; font-weight: 550; }
+.dg-key { width: 14px; height: 3px; border-radius: 2px; background: var(--_accent); }
+.dg-key.is-used { background: var(--_amber); }
+.dg-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 18px 0; font-size: 13px; }
+
+/* Entity page card */
+.dg-card { overflow: hidden; background: var(--_surface); border: 1px solid var(--_border); border-radius: 10px; }
+.dg-card > header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; }
+.dg-card h2 { margin: 0; font-size: 14.5px; font-weight: 620; }
+.dg-card > header a { display: inline-flex; align-items: center; gap: 4px; color: var(--_text-2); font-size: 13px; }
+.dg-card > header a:hover { color: var(--_accent); }
+.dg-card-body { height: 380px; border-top: 1px solid var(--_border); }
+
+@media (max-width: 1080px) {
+  .dg-page { height: auto; }
+  .dg-frame { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .dg-frame .dg-canvas { height: 60vh; }
+  .dg-side { border-left: 0; border-top: 1px solid var(--_border); }
+}
+@media (max-width: 820px) {
+  .dg-page { padding-left: 16px; padding-right: 16px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dg-node, .dg-edge { transition: opacity 140ms; }
+  .dg-edge:is(.is-needs, .is-used) { stroke-dasharray: 7 5; animation: dg-flow 900ms linear infinite; }
+  @keyframes dg-flow { to { stroke-dashoffset: -12; } }
+}
