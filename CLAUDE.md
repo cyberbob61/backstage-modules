@@ -48,6 +48,14 @@ Update screenshots with a running app that has the demo data from backstage-skin
 
 Update screenshots with a running app: `node plugins/module-manager/docs/screenshots.mjs http://localhost:7008`.
 
+## template-icons
+
+`icons.tsx` maps keys to elements, `module.tsx` adds them to the icons of the app. `create-page` shows them through the annotation `create-page/icon` and works without this module.
+
+- No AWS logos or official AWS icons: the trademark guidelines of AWS allow plain text only. Use neutral drawings.
+- Files in `kubernetes/` are copies from kubernetes/community. Do not change or recolor them.
+- Elements are sized in `em`, the place that shows them sets the size.
+
 ## create-page
 
 `module.tsx` overrides the sub-pages of the stock scaffolder plugin. `Frame.tsx` draws the title and tabs, `TemplatesPage.tsx`, `TasksPage.tsx` and `Reference.tsx` (Actions and Extensions) are the first screens. `schema.ts` turns JSON schemas into parameter lists.

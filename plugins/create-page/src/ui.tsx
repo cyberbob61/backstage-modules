@@ -1,4 +1,5 @@
 import { ReactNode } from 'react';
+import { iconsApiRef, useApi } from '@backstage/frontend-plugin-api';
 import {
   RiArchiveStackLine, RiBookOpenLine, RiBox3Line, RiCloudLine, RiDatabase2Line, RiDeleteBinLine, RiFileList3Line, RiGlobalLine,
   RiInstanceLine, RiServerLine, RiTimerLine,
@@ -18,9 +19,11 @@ const icons: Record<string, [typeof RiServerLine, string]> = {
   removal: [RiDeleteBinLine, 'red'],
 };
 
-export const TypeIcon = ({ type }: { type?: string }) => {
+/** `icon` is the key of an app icon. When the app does not have it, the icon of the type is shown. */
+export const TypeIcon = ({ type, icon }: { type?: string; icon?: string }) => {
+  const custom = useApi(iconsApiRef).icon(icon ?? '');
   const [Icon, tone] = icons[type?.toLowerCase() ?? ''] ?? [RiFileList3Line, 'teal'];
-  return <span className={`cp-icon cp-${tone}`} aria-hidden><Icon size={17} /></span>;
+  return <span className={`cp-icon cp-${tone}`} aria-hidden>{custom ?? <Icon size={17} />}</span>;
 };
 
 export const Pill = ({ tone = 'neutral', children }: { tone?: string; children: ReactNode }) => (

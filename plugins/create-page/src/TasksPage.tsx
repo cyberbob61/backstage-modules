@@ -4,7 +4,7 @@ import { Progress, ResponseErrorPanel } from '@backstage/core-components';
 import { useApi } from '@backstage/frontend-plugin-api';
 import { scaffolderApiRef, ScaffolderTask } from '@backstage/plugin-scaffolder-react';
 import { RiRestartLine, RiSearchLine } from '@remixicon/react';
-import { ago, isActive, nameOf, rerunPath, statusOf, taskTitle, uniq } from './lib';
+import { ago, iconOf, isActive, nameOf, rerunPath, statusOf, taskTitle, uniq } from './lib';
 import { Person, Pill, Search, Select, TypeIcon } from './ui';
 import { useBase } from './useBase';
 
@@ -87,7 +87,7 @@ export const TasksPage = () => {
                   <tr key={t.id} onClick={() => navigate(to)}>
                     <td>
                       <span className="cp-name">
-                        <TypeIcon />
+                        <TypeIcon icon={iconOf(t.spec.templateInfo?.entity)} />
                         <span><Link to={to} onClick={e => e.stopPropagation()}>{taskTitle(t)}</Link><small title={t.id}>{t.id.slice(0, 8)}</small></span>
                       </span>
                     </td>

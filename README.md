@@ -8,6 +8,7 @@ Frontend modules for [Backstage](https://backstage.io). Each one lives in its ow
 | [resizable-tables](plugins/resizable-tables) | Resizable columns and adjustable size for every table |
 | [module-manager](plugins/module-manager) | A Settings tab that lists installed modules and switches them on and off |
 | [create-page](plugins/create-page) | A compact Create page: templates, runs, and a reference of actions and extensions |
+| [template-icons](plugins/template-icons) | Icons for templates of AWS and Kubernetes resources |
 
 [![Dependency graph](plugins/dependency-graph/docs/graph.png)](plugins/dependency-graph)
 

@@ -3,6 +3,7 @@ import { ScaffolderTask } from '@backstage/plugin-scaffolder-react';
 
 export const titleOf = (e: Entity) => e.metadata.title ?? e.metadata.name;
 export const typeOf = (e: Entity) => e.spec?.type?.toString();
+export const iconOf = (e?: { metadata: Entity['metadata'] }) => e?.metadata.annotations?.['create-page/icon'];
 export const tagsOf = (e: Entity) => e.metadata.tags ?? [];
 export const nameOf = (ref?: string) => (ref ? parseEntityRef(ref, { defaultKind: 'unknown' }).name : undefined);
 export const ownerOf = (e: Entity) =>

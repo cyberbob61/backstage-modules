@@ -71,7 +71,9 @@ body[data-theme-mode='dark'] .cp {
 
 /* Shared pieces */
 .cp-panel { border: 1px solid var(--_border); border-radius: var(--_radius); background: var(--_surface); box-shadow: var(--cp-shadow, none); }
-.cp-icon { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--_control); }
+.cp-icon { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--_control); font-size: 17px; }
+/* A picture from the app icons has its own colors */
+.cp-icon:has(> img) { background: none; font-size: 30px; }
 .cp-pill { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: min(6px, var(--_control)); font-size: 12px; font-weight: 550; white-space: nowrap; }
 .cp-person { display: inline-flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; }
 .cp-person > span { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--_muted); color: var(--_text-2); font-size: 9.5px; font-weight: 650; }

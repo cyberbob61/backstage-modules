@@ -50,6 +50,14 @@ app:
                 spec.type: website
 ```
 
+A template can have its own icon, any icon of your app works. The [template-icons](../template-icons) module adds some for AWS and Kubernetes.
+
+```yaml
+metadata:
+  annotations:
+    create-page/icon: kubernetes-namespace
+```
+
 ## Colors and sizes
 
 Light and dark themes are built in. To match your theme, set any of these variables on `body`:

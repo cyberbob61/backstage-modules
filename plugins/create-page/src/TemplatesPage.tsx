@@ -6,7 +6,7 @@ import { useApi } from '@backstage/frontend-plugin-api';
 import { catalogApiRef, useStarredEntities } from '@backstage/plugin-catalog-react';
 import { scaffolderApiRef, ScaffolderTask } from '@backstage/plugin-scaffolder-react';
 import { RiArrowRightLine, RiSearchLine, RiStarFill, RiStarLine } from '@remixicon/react';
-import { ago, Group, latestRuns, ownerOf, split, statusOf, stepsOf, tagsOf, titleOf, typeOf, uniq } from './lib';
+import { ago, Group, iconOf, latestRuns, ownerOf, split, statusOf, stepsOf, tagsOf, titleOf, typeOf, uniq } from './lib';
 import { Person, Pill, Search, Select, TypeIcon } from './ui';
 import { useBase } from './useBase';
 
@@ -84,7 +84,7 @@ export const TemplatesPage = ({ groups, templateFilter = all, useTemplateFilter 
     return (
       <Link key={stringifyEntityRef(e)} to={form} className="cp-card">
         <span className="cp-card-head">
-          <TypeIcon type={typeOf(e)} />
+          <TypeIcon type={typeOf(e)} icon={iconOf(e)} />
           <span>
             <b title={titleOf(e)}>{titleOf(e)}</b>
             <small>{[typeOf(e), steps > 0 && `${steps} ${steps === 1 ? 'step' : 'steps'}`].filter(Boolean).join(', ')}</small>
