@@ -1,0 +1,58 @@
+/* Set --rt-* on body to change colors. The --_* variables are internal. */
+.rt-line, .rt-panel {
+  --_surface: var(--rt-surface, #ffffff);
+  --_hover: var(--rt-hover, #f0f2f5);
+  --_border: var(--rt-border, #d5d9e0);
+  --_text: var(--rt-text, #14171f);
+  --_accent: var(--rt-accent, #1f5eff);
+  position: fixed;
+  z-index: 1400;
+}
+body[data-theme-mode='dark'] :is(.rt-line, .rt-panel) {
+  --_surface: var(--rt-surface, #20242c);
+  --_hover: var(--rt-hover, #2b303a);
+  --_border: var(--rt-border, #3a404c);
+  --_text: var(--rt-text, #edeff3);
+  --_accent: var(--rt-accent, #7ba4ff);
+}
+.rt-line[hidden], .rt-panel[hidden] { display: none; }
+.rt-line { width: 2px; margin-left: -1px; background: var(--_accent); pointer-events: none; }
+.rt-panel {
+  display: flex;
+  transform: translateX(-50%);
+  border: 1px solid var(--_border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--_surface);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
+}
+.rt-panel button {
+  min-width: 32px;
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--_text);
+  font: 500 13px/1 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.rt-panel button:nth-child(2) { min-width: 52px; }
+.rt-panel button:hover:enabled { background: var(--_hover); }
+.rt-panel button:focus-visible { outline: 2px solid var(--_accent); outline-offset: -2px; }
+.rt-panel button:disabled { opacity: 0.4; cursor: default; }
+
+/* Short marks between the headings show where to drag. */
+table[data-rt] > thead > tr:first-child > :not(:last-child) {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: right center;
+  background-repeat: no-repeat;
+  background-size: 0 14px;
+}
+table[data-rt] > thead:hover > tr:first-child > :not(:last-child) { background-size: 1px 14px; }
+table[data-rt] > thead > tr:first-child > * { touch-action: pan-y; }
+html[data-rt-edge], html[data-rt-edge] * { cursor: col-resize !important; user-select: none !important; }
+
+table[data-rt-sized] > thead > tr:first-child > * { box-sizing: border-box !important; min-width: 0 !important; max-width: none !important; }
+table[data-rt-sized] > * > tr > * { overflow: hidden; text-overflow: ellipsis; }
+table[data-rt-sized] > colgroup > col { width: auto !important; }
