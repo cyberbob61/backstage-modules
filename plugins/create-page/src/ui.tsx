@@ -1,6 +1,7 @@
 import { ReactNode } from 'react';
 import {
-  RiArchiveStackLine, RiBookOpenLine, RiBox3Line, RiDatabase2Line, RiFileList3Line, RiGlobalLine, RiServerLine,
+  RiArchiveStackLine, RiBookOpenLine, RiBox3Line, RiCloudLine, RiDatabase2Line, RiDeleteBinLine, RiFileList3Line, RiGlobalLine,
+  RiInstanceLine, RiServerLine, RiTimerLine,
 } from '@remixicon/react';
 
 const icons: Record<string, [typeof RiServerLine, string]> = {
@@ -11,6 +12,10 @@ const icons: Record<string, [typeof RiServerLine, string]> = {
   resource: [RiDatabase2Line, 'amber'],
   database: [RiDatabase2Line, 'amber'],
   infrastructure: [RiArchiveStackLine, 'amber'],
+  kubernetes: [RiInstanceLine, 'violet'],
+  aws: [RiCloudLine, 'amber'],
+  environment: [RiTimerLine, 'green'],
+  removal: [RiDeleteBinLine, 'red'],
 };
 
 export const TypeIcon = ({ type }: { type?: string }) => {
