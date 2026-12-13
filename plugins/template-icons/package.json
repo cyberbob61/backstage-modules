@@ -34,8 +34,7 @@
   },
   "dependencies": {
     "@backstage/frontend-plugin-api": "^1.0.0",
-    "@backstage/plugin-app-react": "^0.3.0",
-    "@remixicon/react": "^4.8.0"
+    "@backstage/plugin-app-react": "^0.3.0"
   },
   "peerDependencies": {
     "react": "^18.0.0"

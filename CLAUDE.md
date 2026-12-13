@@ -52,7 +52,7 @@ Update screenshots with a running app: `node plugins/module-manager/docs/screens
 
 `icons.tsx` maps keys to elements, `module.tsx` adds them to the icons of the app. `create-page` shows them through the annotation `create-page/icon` and works without this module.
 
-- No AWS logos or official AWS icons: the trademark guidelines of AWS allow plain text only. Use neutral drawings.
+- No AWS logos or official AWS icons: the trademark guidelines of AWS allow plain text only and forbid to imitate its product icons. Files in `aws/` are our own: a colored tile with white lines on a 32 x 32 grid. Do not trace or copy the official shapes and colors.
 - Files in `kubernetes/` are copies from kubernetes/community. Do not change or recolor them.
 - Elements are sized in `em`, the place that shows them sets the size.
 

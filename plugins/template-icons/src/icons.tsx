@@ -1,7 +1,14 @@
 import { ReactElement } from 'react';
-import {
-  RiBox3Line, RiCodeBoxLine, RiDatabase2Line, RiFlashlightLine, RiGlobalLine, RiInboxArchiveLine, RiKey2Line, RiLockPasswordLine, RiStackLine, RiTable2,
-} from '@remixicon/react';
+import access from './aws/access.svg';
+import cache from './aws/cache.svg';
+import dynamodb from './aws/dynamodb.svg';
+import ecs from './aws/ecs.svg';
+import lambda from './aws/lambda.svg';
+import postgresql from './aws/postgresql.svg';
+import bucket from './aws/s3.svg';
+import awsSecret from './aws/secret.svg';
+import queue from './aws/sqs.svg';
+import website from './aws/website.svg';
 import cronjob from './kubernetes/cronjob.svg';
 import deployment from './kubernetes/deploy.svg';
 import autoscaler from './kubernetes/hpa.svg';
@@ -11,18 +18,18 @@ import secret from './kubernetes/secret.svg';
 
 const image = (src: string) => <img src={src} alt="" style={{ width: '1em', height: '1em', objectFit: 'contain' }} />;
 
-/** Keys of the app icons. The AWS ones are plain drawings: AWS does not let other products show its logos. */
+/** Keys of the app icons. The AWS ones are our own drawings: AWS does not let other products show its logos. */
 export const icons: Record<string, ReactElement> = {
-  'aws-s3': <RiInboxArchiveLine size="1em" />,
-  'aws-postgresql': <RiDatabase2Line size="1em" />,
-  'aws-dynamodb': <RiTable2 size="1em" />,
-  'aws-sqs': <RiStackLine size="1em" />,
-  'aws-cache': <RiFlashlightLine size="1em" />,
-  'aws-secret': <RiLockPasswordLine size="1em" />,
-  'aws-lambda': <RiCodeBoxLine size="1em" />,
-  'aws-ecs': <RiBox3Line size="1em" />,
-  'aws-access': <RiKey2Line size="1em" />,
-  'aws-website': <RiGlobalLine size="1em" />,
+  'aws-s3': image(bucket),
+  'aws-postgresql': image(postgresql),
+  'aws-dynamodb': image(dynamodb),
+  'aws-sqs': image(queue),
+  'aws-cache': image(cache),
+  'aws-secret': image(awsSecret),
+  'aws-lambda': image(lambda),
+  'aws-ecs': image(ecs),
+  'aws-access': image(access),
+  'aws-website': image(website),
   'kubernetes-namespace': image(namespace),
   'kubernetes-deployment': image(deployment),
   'kubernetes-pod': image(pod),
