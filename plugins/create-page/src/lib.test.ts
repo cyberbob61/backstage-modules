@@ -1,6 +1,6 @@
 import { Entity } from '@backstage/catalog-model';
 import { ScaffolderTask } from '@backstage/plugin-scaffolder-react';
-import { ago, latestRuns, ownerOf, rerunPath, split, stepsOf } from './lib';
+import { ago, latestRuns, ownerOf, rerunPath, sortBy, split, stepsOf } from './lib';
 
 const template = (name: string, spec = {}): Entity => ({
   apiVersion: 'scaffolder.backstage.io/v1beta3',
@@ -23,6 +23,12 @@ describe('lib', () => {
     const groups = [{ title: 'A', filter: (e: Entity) => e.metadata.name === 'a' }, { title: 'Empty', filter: () => false }];
     expect(split(items, groups).map(g => [g.title, g.items.length])).toEqual([['A', 1], ['Other', 1]]);
     expect(split(items, [])).toEqual([{ title: '', items }]);
+  });
+
+  it('sorts and leaves items without a value last', () => {
+    const items = ['b', '', 'a'];
+    expect(sortBy(items, i => i, false)).toEqual(['a', 'b', '']);
+    expect(sortBy(items, i => i, true)).toEqual(['b', 'a', '']);
   });
 
   it('keeps the newest run of every template', () => {

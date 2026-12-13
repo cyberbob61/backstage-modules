@@ -4,7 +4,7 @@ Replaces the five tabs of the Create page with a compact version. Templates, for
 
 ![Templates](docs/templates.png)
 
-- **Templates.** Search, filters that appear only when there is something to choose, starred templates first. A card shows how your last run ended.
+- **Templates.** Search, filters that appear only when there is something to choose, starred templates first. A card shows how your last run ended. Four views: cards, small cards, a list, and a table that sorts by a column. The page remembers the choice in the browser.
 - **Form.** A panel next to it lists the steps the template is going to take.
 - **Tasks.** Your runs or everyone's, a status filter, statuses that update by themselves. **Run again** opens the form with the same answers.
 - **Actions and Extensions.** A list with search on the left, parameters and examples on the right. Every item has its own link.
@@ -13,6 +13,8 @@ Replaces the five tabs of the Create page with a compact version. Templates, for
 | Form | Tasks |
 |---|---|
 | ![Form](docs/form.png) | ![Tasks](docs/tasks.png) |
+| **Templates as a table** | **Templates as a list** |
+| ![Table](docs/table.png) | ![List](docs/list.png) |
 | **Actions** | **Editor** |
 | ![Actions](docs/actions.png) | ![Editor](docs/editor.png) |
 

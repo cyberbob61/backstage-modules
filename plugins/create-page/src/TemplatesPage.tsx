@@ -1,13 +1,14 @@
 import { MouseEvent, useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { Entity, stringifyEntityRef } from '@backstage/catalog-model';
 import { Progress, ResponseErrorPanel } from '@backstage/core-components';
 import { useApi } from '@backstage/frontend-plugin-api';
 import { catalogApiRef, useStarredEntities } from '@backstage/plugin-catalog-react';
 import { scaffolderApiRef, ScaffolderTask } from '@backstage/plugin-scaffolder-react';
-import { RiArrowRightLine, RiSearchLine, RiStarFill, RiStarLine } from '@remixicon/react';
-import { ago, Group, iconOf, latestRuns, ownerOf, split, statusOf, stepsOf, tagsOf, titleOf, typeOf, uniq } from './lib';
-import { Person, Pill, Search, Select, TypeIcon } from './ui';
+import { RiSearchLine, RiStarFill, RiStarLine } from '@remixicon/react';
+import { Group, iconOf, latestRuns, ownerOf, split, stepsOf, tagsOf, titleOf, typeOf, uniq } from './lib';
+import { Item, Templates, useView, ViewSwitch } from './TemplateViews';
+import { Search, Select } from './ui';
 import { useBase } from './useBase';
 
 type Props = {
@@ -28,6 +29,7 @@ export const TemplatesPage = ({ groups, templateFilter = all, useTemplateFilter 
   const [runs, setRuns] = useState(new Map<string, ScaffolderTask>());
   const [error, setError] = useState<Error>();
   const [params, setParams] = useSearchParams();
+  const [view, setView] = useView();
 
   useEffect(() => {
     let active = true;
@@ -35,7 +37,7 @@ export const TemplatesPage = ({ groups, templateFilter = all, useTemplateFilter 
       r => active && setTemplates(r.items),
       e => active && setError(e),
     );
-    // The last run is an extra: without it the cards are still useful.
+    // The last run is an extra: without it the page is still useful.
     scaffolderApi.listTasks({ filterByOwnership: 'owned', limit: 100 }).then(
       r => active && setRuns(latestRuns(r.tasks)),
       () => {},
@@ -71,34 +73,31 @@ export const TemplatesPage = ({ groups, templateFilter = all, useTemplateFilter 
       <Select value={get(key)} label={label} options={options.map(o => [o, o])} onChange={v => set(key, v)} />
     );
 
-  const card = (e: Entity) => {
+  const item = (e: Entity): Item => {
+    const id = stringifyEntityRef(e);
     const starred = isStarredEntity(e);
-    const steps = stepsOf(e).length;
-    const run = runs.get(stringifyEntityRef(e));
-    const [label, tone] = statusOf(run?.status ?? '');
     const star = (event: MouseEvent) => {
       event.preventDefault();
+      event.stopPropagation();
       toggleStarredEntity(e);
     };
-    const form = `${base}/templates/${e.metadata.namespace ?? 'default'}/${e.metadata.name}`;
-    return (
-      <Link key={stringifyEntityRef(e)} to={form} className="cp-card">
-        <span className="cp-card-head">
-          <TypeIcon type={typeOf(e)} icon={iconOf(e)} />
-          <span>
-            <b title={titleOf(e)}>{titleOf(e)}</b>
-            <small>{[typeOf(e), steps > 0 && `${steps} ${steps === 1 ? 'step' : 'steps'}`].filter(Boolean).join(', ')}</small>
-          </span>
-          <button type="button" className="cp-star" aria-pressed={starred} aria-label={`Star ${titleOf(e)}`} onClick={star}>
-            {starred ? <RiStarFill size={16} /> : <RiStarLine size={16} />}
-          </button>
-        </span>
-        <span className="cp-card-text">{e.metadata.description ?? 'No description'}</span>
-        {tagsOf(e).length > 0 && <span className="cp-tags">{tagsOf(e).slice(0, 4).map(t => <Pill key={t}>{t}</Pill>)}</span>}
-        {run && <span className="cp-last"><Pill tone={tone}>{label}</Pill>Your last run, {ago(run.createdAt)}</span>}
-        <span className="cp-card-foot"><Person name={ownerOf(e)} /><span className="cp-go">Use <RiArrowRightLine size={15} /></span></span>
-      </Link>
-    );
+    return {
+      id,
+      to: `${base}/templates/${e.metadata.namespace ?? 'default'}/${e.metadata.name}`,
+      title: titleOf(e),
+      description: e.metadata.description,
+      type: typeOf(e),
+      icon: iconOf(e),
+      owner: ownerOf(e),
+      tags: tagsOf(e),
+      steps: stepsOf(e).length,
+      run: runs.get(id),
+      star: (
+        <button type="button" className="cp-star" aria-pressed={starred} aria-label={`Star ${titleOf(e)}`} onClick={star}>
+          {starred ? <RiStarFill size={16} /> : <RiStarLine size={16} />}
+        </button>
+      ),
+    };
   };
 
   if (visible.length === 0) {
@@ -115,14 +114,10 @@ export const TemplatesPage = ({ groups, templateFilter = all, useTemplateFilter 
         <button type="button" className={`cp-control ${starredOnly ? 'is-set' : ''}`} aria-pressed={starredOnly} onClick={() => set('starred', starredOnly ? '' : '1')}>
           Starred
         </button>
+        <ViewSwitch view={view} onChange={setView} />
       </div>
       {rows.length === 0 && <div className="cp-panel cp-empty"><b>Nothing matches these filters</b></div>}
-      {split(rows, groups).map(g => (
-        <section key={g.title}>
-          {g.title && <h2 className="cp-group">{g.title}<small>{g.items.length}</small></h2>}
-          <div className="cp-cards">{g.items.map(card)}</div>
-        </section>
-      ))}
+      {rows.length > 0 && <Templates view={view} sections={split(rows, groups).map(g => ({ title: g.title, items: g.items.map(item) }))} />}
     </>
   );
 };

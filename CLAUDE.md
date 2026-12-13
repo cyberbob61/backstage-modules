@@ -58,7 +58,7 @@ Update screenshots with a running app: `node plugins/module-manager/docs/screens
 
 ## create-page
 
-`module.tsx` overrides the sub-pages of the stock scaffolder plugin. `Frame.tsx` draws the title and tabs, `TemplatesPage.tsx`, `TasksPage.tsx` and `Reference.tsx` (Actions and Extensions) are the first screens. `schema.ts` turns JSON schemas into parameter lists.
+`module.tsx` overrides the sub-pages of the stock scaffolder plugin. `Frame.tsx` draws the title and tabs, `TemplatesPage.tsx`, `TasksPage.tsx` and `Reference.tsx` (Actions and Extensions) are the first screens. `TemplateViews.tsx` has the views of the templates, all of them draw the same `Item`. `schema.ts` turns JSON schemas into parameter lists.
 
 - The form, the log of a run and the editor stay stock. They render inside the frame and are only restyled in the last part of `create.css`.
 - Select stock elements by `Mui*` or `bui-*` classes and by structure. Names like `makeStyles-root-12` and `BackstageContent-root-19` exist only in dev, a production build renames them. Check the styles in a production build too.

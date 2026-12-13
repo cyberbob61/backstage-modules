@@ -24,6 +24,14 @@ export const stepsOf = (e: Entity): Step[] => {
 export const uniq = (values: (string | undefined)[]) =>
   [...new Set(values.filter((v): v is string => Boolean(v)))].sort((a, b) => a.localeCompare(b));
 
+/** Sorted by a text. Items without it go last in both directions. */
+export const sortBy = <T,>(items: T[], value: (item: T) => string | undefined, down: boolean) =>
+  [...items].sort((a, b) => {
+    const [x, y] = [value(a), value(b)];
+    if (!x || !y) return Number(!x) - Number(!y);
+    return down ? y.localeCompare(x) : x.localeCompare(y);
+  });
+
 export type Group = { title: string; filter: (e: Entity) => boolean };
 /** Splits templates into the configured groups. What fits none of them goes last. */
 export const split = (templates: Entity[], groups: Group[]) => {
