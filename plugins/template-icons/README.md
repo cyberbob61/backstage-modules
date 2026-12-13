@@ -43,6 +43,8 @@ metadata:
 | `aws-website` | |
 | `aws-lambda` | |
 | `aws-ecs` | |
+| `aws-ai` | |
+| `aws-environment` | |
 
 The icons are part of the app, so other plugins can show them with `useApi(iconsApiRef).icon('aws-s3')`.
 

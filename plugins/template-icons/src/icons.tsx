@@ -1,8 +1,10 @@
 import { ReactElement } from 'react';
 import access from './aws/access.svg';
+import ai from './aws/ai.svg';
 import cache from './aws/cache.svg';
 import dynamodb from './aws/dynamodb.svg';
 import ecs from './aws/ecs.svg';
+import environment from './aws/environment.svg';
 import lambda from './aws/lambda.svg';
 import postgresql from './aws/postgresql.svg';
 import bucket from './aws/s3.svg';
@@ -30,6 +32,8 @@ export const icons: Record<string, ReactElement> = {
   'aws-ecs': image(ecs),
   'aws-access': image(access),
   'aws-website': image(website),
+  'aws-ai': image(ai),
+  'aws-environment': image(environment),
   'kubernetes-namespace': image(namespace),
   'kubernetes-deployment': image(deployment),
   'kubernetes-pod': image(pod),
