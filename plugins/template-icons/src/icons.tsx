@@ -11,6 +11,11 @@ import bucket from './aws/s3.svg';
 import awsSecret from './aws/secret.svg';
 import queue from './aws/sqs.svg';
 import website from './aws/website.svg';
+import extend from './change/extend.svg';
+import lock from './change/lock.svg';
+import release from './change/release.svg';
+import remove from './change/remove.svg';
+import restart from './change/restart.svg';
 import cronjob from './kubernetes/cronjob.svg';
 import deployment from './kubernetes/deploy.svg';
 import autoscaler from './kubernetes/hpa.svg';
@@ -40,4 +45,9 @@ export const icons: Record<string, ReactElement> = {
   'kubernetes-cronjob': image(cronjob),
   'kubernetes-secret': image(secret),
   'kubernetes-autoscaler': image(autoscaler),
+  'change-extend': image(extend),
+  'change-lock': image(lock),
+  'change-release': image(release),
+  'change-remove': image(remove),
+  'change-restart': image(restart),
 };

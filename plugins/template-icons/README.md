@@ -46,6 +46,8 @@ metadata:
 | `aws-ai` | |
 | `aws-environment` | |
 
+For actions with something that exists: `change-release`, `change-restart`, `change-extend`, `change-lock`, `change-remove`.
+
 The icons are part of the app, so other plugins can show them with `useApi(iconsApiRef).icon('aws-s3')`.
 
 ## Your own icons
@@ -71,6 +73,7 @@ export default createFrontendModule({
 ## Where the icons come from
 
 - **Kubernetes**: the [Kubernetes Icons Set](https://github.com/kubernetes/community/tree/main/icons), unchanged, by the Kubernetes authors, under Apache License 2.0. The Kubernetes logo is a registered trademark of The Linux Foundation, its [rules](https://www.linuxfoundation.org/legal/trademark-usage) apply.
+- **Actions**: drawn for this module.
 - **AWS**: drawn for this module, not the official ones. The color shows the kind of resource: data, messages, security, code. AWS offers its [icons](https://aws.amazon.com/architecture/icons/) for architecture diagrams, and its [trademark guidelines](https://aws.amazon.com/trademark-guidelines/) ask others to refer to AWS in plain text only.
 
 This module is not affiliated with or endorsed by AWS, Kubernetes or The Linux Foundation.
